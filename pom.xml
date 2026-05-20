@@ -1,0 +1,104 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.yourcompoany</groupId>
+  <artifactId>WindowsOrFileJdbcCredentialsProvider</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>WindowsOrFileJdbcCredentialsProvider</name>
+
+  <properties>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <main.class>Main</main.class>
+    <jna.version>5.14.0</jna.version>
+    <!-- Allinea queste versioni al tuo cluster -->
+    <confluent.jdbc.version>10.8.2</confluent.jdbc.version>
+    <kafka.connect.api.version>3.7.0</kafka.connect.api.version>
+  
+  </properties>
+
+  <dependencies>
+    <!-- Oracle JDBC Driver - gestisci via repository Oracle o installazione manuale -->
+<dependency>
+      <groupId>io.confluent</groupId>
+      <artifactId>kafka-connect-jdbc</artifactId>
+      <version>${confluent.jdbc.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- API di Kafka Connect (in genere già presenti nel worker) -->
+    <dependency>
+      <groupId>org.apache.kafka</groupId>
+      <artifactId>connect-api</artifactId>
+      <version>${kafka.connect.api.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- JNA per WinCred/DPAPI: questi vanno inclusi nel plugin path -->
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna</artifactId>
+      <version>${jna.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna-platform</artifactId>
+      <version>${jna.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>KafkaJdbcCredMgmt</finalName>
+
+    <plugins>
+      <!-- Compiler plugin -->
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>1.8</source>
+          <target>1.8</target>
+        </configuration>
+      </plugin>
+
+      <!-- Shade plugin: crea fat jar -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>shade</goal></goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <transformers>
+                <!-- Specifica la classe main -->
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>${main.class}</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <!-- Solo se vuoi usare repository Oracle (richiede registrazione) -->
+  
+  <repositories>
+      <repository>
+      <id>confluent</id>
+      <url>https://packages.confluent.io/maven/</url>
+    </repository>
+    <!-- <repository>
+      <id>oracle-repo</id>
+      <url>https://maven.oracle.com</url>
+    </repository> -->
+  </repositories>
+  
+</project>

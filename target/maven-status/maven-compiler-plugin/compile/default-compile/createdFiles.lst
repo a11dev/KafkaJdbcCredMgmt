@@ -1,0 +1,7 @@
+it/yourorg/security/DefaultJdbcCredentialsProvider.class
+it/yourorg/security/WindowsOrFileJdbcCredentialsProvider$WinCred$CREDENTIAL$ByReference.class
+it/yourorg/security/WindowsOrFileJdbcCredentialsProvider$WinCred.class
+it/yourorg/security/WindowsOrFileJdbcCredentialsProvider.class
+it/yourorg/security/WindowsOrFileJdbcCredentialsProvider$Crypt32.class
+it/yourorg/security/WindowsOrFileJdbcCredentialsProvider$Advapi32.class
+it/yourorg/security/WindowsOrFileJdbcCredentialsProvider$WinCred$CREDENTIAL.class
